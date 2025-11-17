@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>في حب عمان نكتب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(to bottom right, #e60000, #ffffff, #007a3d);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1 {
+      text-align: center;
+      margin: 20px;
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 5px #000;
+    }
+    .container {
+      text-align: center;
+      margin-top: 100px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #007a3d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .wish {
+      position: absolute;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      border-radius: 50px;
+      animation: fall 10s linear forwards;
+    }
+    @keyframes fall {
+      from { top: -50px; opacity: 1; }
+      to { top: 100vh; opacity: 0; }
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: fall 8s linear infinite;
+    }
+    .ribbon {
+      position: absolute;
+      width: 4px;
+      height: 100px;
+      background-color: red;
+      border-radius: 2px;
+      opacity: 0.8;
+      animation: fallRibbon 10s linear infinite;
+    }
+    @keyframes fallRibbon {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: white;
+    }
+  </style>
+</head>
+
+</head>
+<body>
+  <h1 style="font-family: 'Amiri', serif; font-weight: bold;">في حب عمان نكتب</h1>
+  <div class="container">
+    <p id="welcomeMessage" style="$1; text-shadow: 1px 1px 2px #007a3d;">أهلاً بك في ساحة التعبير.. دع مشاعرك تنطلق حبًا لعُمان!</p>
+    <p id="wishCounter" style="$1; text-shadow: 1px 1px 2px #e60000;">عدد الأمنيات: 0</p>
+    <textarea id="wishInput" placeholder="عبّر عن حبك لعُمان بحروف متألقة..."></textarea><br>
+    <button onclick="addWish()">✨ أطلق مشاعرك الآن!</button>
+  </div>
+
+  <footer style="margin-top: auto; color: white; font-weight: bold; font-size: 1em; text-shadow: 1px 1px 2px #000;">© جميع الحقوق محفوظة - فريق إذكاء - مدرسة حمراء الدروع</footer>
+
+  <audio id="bgAudio" autoplay loop>
+    <source src="https://d.top4top.io/m_3607j4eg51.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const wishes = [];
+    function addWish() {
+      const input = document.getElementById("wishInput");
+      const wishText = input.value.trim();
+      if (wishText) {
+        const wish = document.createElement("div");
+        wish.className = "wish";
+        wish.textContent = "⭐ " + wishText;
+        wish.style.left = Math.random() * 90 + "vw";
+        document.body.appendChild(wish);
+        setTimeout(() => wish.remove(), 10000);
+        wishes.push(wishText);
+        document.getElementById("wishCounter").textContent = "عدد الأمنيات: " + wishes.length;
+        input.value = "";
+      }
+    }
+
+    function createStarsAndRibbons() {
+      for (let i = 0; i < 10; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 8000);
+      }
+      for (let i = 0; i < 5; i++) {
+        const ribbon = document.createElement("div");
+        ribbon.className = "ribbon";
+        ribbon.style.left = Math.random() * 100 + "vw";
+        ribbon.style.backgroundColor = ['#e60000','#ffffff','#007a3d'][Math.floor(Math.random()*3)];
+        document.body.appendChild(ribbon);
+        setTimeout(() => ribbon.remove(), 10000);
+      }
+    }
+
+    setInterval(createStarsAndRibbons, 2000);
+
+    // تشغيل الصوت بعد أول نقرة
+    document.body.addEventListener('click', function playAudioOnce() {
+      const audio = document.getElementById('bgAudio');
+      if (audio.paused) audio.play();
+      document.body.removeEventListener('click', playAudioOnce);
+    });
+  </script>
+</body>
+</html>
